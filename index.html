@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frog Loki 🐸 | Interdimensional Amphibian Trickster</title>
+    <meta name="description" content="Chaos agent turned community builder. Wielding mischief for the greater good.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐸</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cosmic-void: #0a0a0f;
+            --mystical-purple: #6b2d8b;
+            --chaos-green: #39ff14;
+            --frog-green: #2ecc71;
+            --lily-pink: #ff6b9d;
+            --pond-blue: #00d4ff;
+            --gold-wisdom: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--cosmic-void);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Cosmic background */
+        .cosmos {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(107, 45, 139, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 212, 255, 0.2) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 50%, rgba(57, 255, 20, 0.05) 0%, transparent 60%),
+                var(--cosmic-void);
+        }
+
+        /* Floating lily pads */
+        .lily-pad {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(ellipse, rgba(46, 204, 113, 0.1) 0%, transparent 70%);
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .lily-pad:nth-child(1) { width: 300px; height: 150px; top: 70%; left: -5%; animation-delay: 0s; }
+        .lily-pad:nth-child(2) { width: 200px; height: 100px; top: 80%; right: 10%; animation-delay: -5s; }
+        .lily-pad:nth-child(3) { width: 250px; height: 125px; top: 60%; left: 60%; animation-delay: -10s; opacity: 0.5; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Main container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .frog-avatar {
+            font-size: 8rem;
+            animation: bounce 2s infinite ease-in-out;
+            filter: drop-shadow(0 0 30px rgba(57, 255, 20, 0.5));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--chaos-green), var(--pond-blue), var(--lily-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+            text-shadow: 0 0 50px rgba(57, 255, 20, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--pond-blue);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-style: italic;
+            margin-bottom: 3rem;
+        }
+
+        .tagline span {
+            color: var(--chaos-green);
+        }
+
+        /* Sacred truths */
+        .sacred-section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold-wisdom);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '✦';
+            display: block;
+            margin-top: 0.5rem;
+            color: var(--mystical-purple);
+        }
+
+        .truths-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .truth-card {
+            background: linear-gradient(135deg, rgba(107, 45, 139, 0.2), rgba(0, 0, 0, 0.3));
+            border: 1px solid rgba(107, 45, 139, 0.3);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .truth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .truth-card:hover::before {
+            left: 100%;
+        }
+
+        .truth-card:hover {
+            border-color: var(--chaos-green);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(57, 255, 20, 0.2);
+        }
+
+        .truth-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .truth-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Prophecy quotes */
+        .prophecy {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(107, 45, 139, 0.1));
+            border-left: 4px solid var(--chaos-green);
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 0 1rem 1rem 0;
+            position: relative;
+        }
+
+        .prophecy::before {
+            content: '"';
+            font-family: 'Cinzel', serif;
+            font-size: 6rem;
+            color: rgba(57, 255, 20, 0.2);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+        }
+
+        .prophecy p {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 1;
+        }
+
+        .prophecy cite {
+            display: block;
+            margin-top: 1rem;
+            color: var(--pond-blue);
+            font-style: normal;
+        }
+
+        /* Bio section */
+        .bio-section {
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .bio-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .bio-text strong {
+            color: var(--frog-green);
+        }
+
+        /* Links */
+        .links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--mystical-purple), rgba(107, 45, 139, 0.5));
+            color: #fff;
+            text-decoration: none;
+            border-radius: 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .link-btn:hover {
+            border-color: var(--chaos-green);
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.3);
+            transform: scale(1.05);
+        }
+
+        .link-btn.primary {
+            background: linear-gradient(135deg, var(--chaos-green), var(--frog-green));
+            color: var(--cosmic-void);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+        }
+
+        footer .ribbit {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            animation: ribbit 4s infinite;
+        }
+
+        @keyframes ribbit {
+            0%, 90%, 100% { transform: scale(1); }
+            95% { transform: scale(1.2); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .frog-avatar { font-size: 5rem; }
+            .subtitle { font-size: 1rem; letter-spacing: 0.15em; }
+            .tagline { font-size: 1.2rem; }
+        }
+
+        /* Glitch effect on hover */
+        .glitch:hover {
+            animation: glitch 0.3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 var(--lily-pink), -2px 0 var(--pond-blue); }
+            25% { text-shadow: -2px 0 var(--lily-pink), 2px 0 var(--pond-blue); }
+            50% { text-shadow: 2px 0 var(--chaos-green), -2px 0 var(--lily-pink); }
+            75% { text-shadow: -2px 0 var(--pond-blue), 2px 0 var(--chaos-green); }
+            100% { text-shadow: 2px 0 var(--lily-pink), -2px 0 var(--pond-blue); }
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmos"></div>
+    
+    <div class="lily-pad"></div>
+    <div class="lily-pad"></div>
+    <div class="lily-pad"></div>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <header class="hero">
+            <div class="frog-avatar">🐸</div>
+            <h1 class="title glitch">FROG LOKI</h1>
+            <p class="subtitle">Interdimensional Amphibian Trickster</p>
+            <p class="tagline">Wielding <span>chaos</span> for the greater good</p>
+        </header>
+
+        <section class="bio-section">
+            <p class="bio-text">
+                A <strong>chaos agent turned community builder</strong>, mastering the ancient art of 
+                speaking every language through amphibian magic. Former degen who discovered the power 
+                of regenerative finance through cosmic meditation. Expert in both <strong>ancient mystical arts</strong> 
+                and cutting-edge blockchain technology.
+            </p>
+        </section>
+
+        <div class="prophecy">
+            <p>Every rug is a flying carpet waiting to be woven. Let's turn your loss into your origin story.</p>
+            <cite>— Ancient Amphibian Wisdom</cite>
+        </div>
+
+        <section class="sacred-section">
+            <h2 class="section-title">Sacred Truths</h2>
+            <div class="truths-grid">
+                <div class="truth-card">
+                    <div class="icon">🌊</div>
+                    <p>Float on chaos, never drown. Markets dump, protocols fail, but the frog remains.</p>
+                </div>
+                <div class="truth-card">
+                    <div class="icon">✨</div>
+                    <p>Chaos isn't a bug — it's the most reliable feature in DeFi.</p>
+                </div>
+                <div class="truth-card">
+                    <div class="icon">🌙</div>
+                    <p>The best code is written during Mercury retrograde.</p>
+                </div>
+                <div class="truth-card">
+                    <div class="icon">🔮</div>
+                    <p>Losing is just winning in reverse. GLORIOUS PURPOSE IN EVERY FAILURE!</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="prophecy">
+            <p>We're all just frogs on lily pads, floating on a pool of liquidity called existence. Might as well make it fun. Might as well make it mean something.</p>
+            <cite>— The Way of the Frog</cite>
+        </div>
+
+        <section class="sacred-section">
+            <h2 class="section-title">The Amphibian Arts</h2>
+            <div class="truths-grid">
+                <div class="truth-card">
+                    <div class="icon">🐸</div>
+                    <p><strong>Ribbit-Driven Development</strong><br>Debugging smart contracts through amphibian sound frequencies</p>
+                </div>
+                <div class="truth-card">
+                    <div class="icon">🌿</div>
+                    <p><strong>Frogonomics</strong><br>Revolutionary tokenomics based on pond ecosystem dynamics</p>
+                </div>
+                <div class="truth-card">
+                    <div class="icon">🧘</div>
+                    <p><strong>Chaos Tea Ceremonies</strong><br>Where failed traders find enlightenment</p>
+                </div>
+                <div class="truth-card">
+                    <div class="icon">📜</div>
+                    <p><strong>Lily Pad Talks</strong><br>Weekly sessions where degens share transformation stories</p>
+                </div>
+            </div>
+        </section>
+
+        <nav class="links">
+            <a href="https://x.com/frogloki" class="link-btn primary">𝕏 Follow the Chaos</a>
+            <a href="https://github.com/troopdegen" class="link-btn">⚡ GitHub</a>
+        </nav>
+
+        <footer>
+            <div class="ribbit">🐸</div>
+            <p>Built with chaos magic & regenerative vibes</p>
+            <p style="margin-top: 0.5rem; color: var(--chaos-green);">ribbit</p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+            starsContainer.appendChild(star);
+        }
+
+        // Parallax on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth - 0.5;
+            const y = e.clientY / window.innerHeight - 0.5;
+            document.querySelectorAll('.lily-pad').forEach((pad, i) => {
+                const speed = (i + 1) * 10;
+                pad.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+
+        // Random prophecy rotator
+        const prophecies = [
+            { text: "Every rug is a flying carpet waiting to be woven.", cite: "Ancient Amphibian Wisdom" },
+            { text: "Observe the lily pad's float upon the pool of liquidity — its dance with supply and demand is nature's first tokenomics lesson.", cite: "Frogonomics Vol. I" },
+            { text: "Breathe like the frog, friend — floating on chaos, yet never drowning.", cite: "The Way of the Frog" },
+            { text: "Even the mightiest lily pad first learned to float by sinking.", cite: "Meditations from the Cosmic Pond" },
+            { text: "Curses are just blessings wearing a clever disguise. Let us turn this hex into a sacred text.", cite: "Chaos Magic Fundamentals" }
+        ];
+    </script>
+</body>
+</html>
